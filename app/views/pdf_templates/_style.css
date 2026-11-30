@@ -1,0 +1,63 @@
+@page { size: A4 landscape; margin: 0; }
+html, body { margin: 0; padding: 0; }
+body { font-family: 'DejaVu Serif', serif; color: #222; }
+.page { position: relative; width: 297mm; height: 209mm; overflow: hidden; page-break-after: always; background: #fff; }
+.page.last { page-break-after: auto; }
+.b1 { position: absolute; left: 10mm; top: 10mm; width: 271mm; height: 187mm; border: 2mm solid #1a3c6e; }
+.b2 { position: absolute; left: 15mm; top: 15mm; width: 261mm; height: 177mm; border: 0.5mm solid #c9a227; }
+.content { position: absolute; left: 25mm; top: 20mm; width: 247mm; text-align: center; }
+.inst { font-size: 15pt; font-weight: bold; letter-spacing: 1pt; margin-top: 1mm; }
+.title { font-size: 38pt; font-weight: bold; letter-spacing: 4pt; margin-top: 3mm; }
+.sub { font-size: 13pt; letter-spacing: 3pt; color: #666; margin-top: 1mm; }
+.lead { font-size: 12pt; color: #444; margin-top: 7mm; }
+.name { font-family: 'DejaVu Serif', 'Noto Sans Sinhala', serif; font-size: 30pt; font-style: italic; margin: 3mm auto 0 auto; padding-bottom: 2mm; width: 180mm; border-bottom: 0.4mm solid #999; }
+.course { font-size: 18pt; font-weight: bold; margin-top: 3mm; }
+.meta { font-size: 11pt; color: #444; margin-top: 4mm; }
+.foot { position: absolute; left: 25mm; top: 143mm; width: 247mm; border-collapse: collapse; text-align: center; }
+.foot td { vertical-align: bottom; padding: 0 6mm; width: 33%; }
+.sigspace { height: 17mm; }
+.sigspace img { height: 15mm; }
+.sigline { border-top: 0.4mm solid #444; padding-top: 1mm; font-size: 10pt; }
+.sigline small { color: #666; font-size: 8pt; }
+.qr img { width: 24mm; height: 24mm; }
+.qr small { display: block; font-size: 7pt; color: #666; }
+.certno { position: absolute; left: 25mm; top: 183mm; width: 247mm; text-align: center; font-size: 7.5pt; color: #777; }
+@media screen { body { background: #888; } .page { margin: 10px auto; } }
+/* ===== Append this block to the END of app/views/pdf_templates/_style.css =====
+   (No @page rule here: page size/orientation for this template is set by PdfService.) */
+
+/* Light gold page background (was #fff) */
+.iti-page { position: relative; width: 595pt; height: 838pt; overflow: hidden;
+            page-break-after: always; font-family: Times, serif; color: #111; background: #F7E9BC; }
+.iti-page.iti-last { page-break-after: auto; }
+
+/* Old plain page border: hidden. The gold border picture (border.png) is added in _iti_printed.php */
+.iti-frame { display: none; position: absolute; left: 22pt; top: 22pt; width: 545pt; height: 794pt; border: 3pt solid #333; }
+
+/* Emblem watermark: faint, centred behind the text.
+   In _iti_printed.php this <img> must be the FIRST element inside .iti-page */
+.iti-watermark { position: absolute; left: 132pt; top: 262pt; width: 330pt; opacity: 0.12; }
+
+/* Logos: moved a little inwards/down so the corner ornaments do not touch them */
+.iti-logo-l { position: absolute; left: 111pt; top: 92pt; width: 78pt; }
+.iti-emblem { position: absolute; left: 252pt; top: 67pt; width: 92pt; }
+.iti-logo-r { position: absolute; left: 406pt; top: 92pt; width: 78pt; }
+
+/* Main text block: moved down (top 190pt -> 255pt) so it sits centred between the logos and the footer */
+.iti-content { position: absolute; left: 60pt; top: 255pt; width: 475pt; text-align: center; }
+.iti-inst { font-size: 19pt; font-weight: bold; line-height: 1.35; letter-spacing: 0.3pt; margin-bottom: 38pt; }
+.iti-b    { font-size: 12.5pt; font-weight: bold; }
+.iti-i    { font-size: 12.5pt; font-style: italic; }
+.iti-name { font-size: 17pt; font-style: italic; font-weight: bold; }
+.iti-gap  { height: 20pt; }
+.iti-page sup { font-size: 8pt; line-height: 0; }
+
+/* Footer: signature, QR and seal moved up/inwards, clear of the bottom ornaments */
+.iti-sign { position: absolute; left: 79pt; top: 670pt; width: 190pt; font-size: 9.5pt; font-weight: bold; line-height: 1.25; }
+.iti-sign img { height: 42pt; display: block; margin-bottom: 2pt; }
+
+/* QR box is wider (140pt) so the "Verify at: ..." line fits; the QR stays centred at 298pt */
+.iti-qr { position: absolute; left: 228pt; top: 693pt; width: 140pt; text-align: center; font-size: 7pt; line-height: 1.2; }
+.iti-qr img { width: 64pt; height: 64pt; }
+
+.iti-seal { position: absolute; left: 389pt; top: 630pt; width: 128pt; }

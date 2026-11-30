@@ -1,0 +1,107 @@
+/* ITI Certificate – Premium gold theme (A4 portrait)
+   Fonts load from Google Fonts when online; the fallbacks keep the layout safe offline. */
+@import url("https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&display=swap");
+
+:root{
+  --gold-dark:#6f4708;
+  --gold:#a8741a;
+  --gold-mid:#c99a2e;
+  --gold-light:#e8c05a;
+  --ink:#231f1a;
+  --muted:#5b5247;
+  --f-title:"Cinzel","Trajan Pro","Times New Roman",Times,serif;
+  --f-body:"Cormorant Garamond","Garamond",Georgia,"Times New Roman",serif;
+  --gold-grad:linear-gradient(100deg,#7a4f0d 0%,#b8862a 28%,#e8c05a 50%,#b8862a 72%,#7a4f0d 100%);
+}
+
+@page{ size:A4 portrait; margin:0; }
+*{ box-sizing:border-box; }
+html,body{ margin:0; padding:0; background:#fff; }
+body{ font-family:var(--f-body); color:var(--ink); -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+
+/* ---------- page ---------- */
+.cert-page{ position:relative; width:210mm; height:297mm; margin:0 auto; overflow:hidden; background:#fff; page-break-after:always; }
+.cert-page:last-child{ page-break-after:auto; }
+.cert-border{ position:absolute; left:0; top:0; width:210mm; height:297mm; z-index:0; }
+.cert-watermark{ position:absolute; z-index:0; left:50%; top:152mm; width:112mm; height:auto; transform:translate(-50%,-50%); opacity:.075; }
+
+.cert-content{ position:absolute; z-index:1; left:24mm; right:24mm; top:17mm; text-align:center; }
+
+/* solid gold text (gradient text creates hairline artefacts when printing to PDF) */
+.gold-text{
+  color:#9a6a12;
+}
+
+/* ---------- logos ---------- */
+.cert-logos{ width:108mm; margin:0 auto; display:flex; align-items:center; justify-content:space-between; }
+.cert-logos img{ display:block; object-fit:contain; }
+.cert-logos .logo-side{ height:22mm; width:22mm; }
+.cert-logos .logo-emblem{ height:29mm; width:auto; }
+
+/* ---------- institute ---------- */
+.cert-institute{
+  margin:6mm 0 0; font-family:var(--f-title); font-weight:700; text-transform:uppercase;
+  font-size:16.5pt; line-height:1.35; letter-spacing:.07em; white-space:nowrap; color:var(--gold-dark);
+}
+.cert-institute span{ display:block; font-size:14pt; letter-spacing:.28em; margin-top:.5mm; }
+
+/* ornamental divider */
+.orn{ position:relative; height:4mm; width:96mm; margin:3mm auto 0; }
+.orn::before{ content:""; position:absolute; left:0; right:0; top:50%; height:.45mm; margin-top:-.22mm;
+  background:linear-gradient(90deg,transparent,var(--gold) 18%,var(--gold-light) 50%,var(--gold) 82%,transparent); }
+.orn::after{ content:""; position:absolute; left:50%; top:50%; width:2.4mm; height:2.4mm; margin:-1.2mm 0 0 -1.2mm;
+  background:var(--gold); transform:rotate(45deg); box-shadow:0 0 0 .7mm #fff, 0 0 0 1.1mm var(--gold-light); }
+
+/* ---------- title ---------- */
+.cert-title{
+  margin:4.5mm 0 0; font-family:var(--f-title); font-weight:700; text-transform:uppercase;
+  font-size:34pt; line-height:1.1; letter-spacing:.14em; padding-left:.14em; white-space:nowrap;
+}
+.cert-subtitle{
+  margin:1.5mm auto 0; display:flex; align-items:center; justify-content:center; gap:4mm;
+  font-family:var(--f-title); font-weight:600; font-size:11.5pt; letter-spacing:.42em; text-transform:uppercase; color:var(--gold-dark);
+}
+.cert-subtitle::before,.cert-subtitle::after{ content:""; width:22mm; height:.4mm; background:linear-gradient(90deg,transparent,var(--gold)); }
+.cert-subtitle::after{ transform:scaleX(-1); }
+
+/* ---------- body ---------- */
+.cert-body{ margin-top:9mm; }
+.cert-body p{ margin:0; }
+.lead  { font-size:15pt; font-style:italic; font-weight:600; color:var(--muted); letter-spacing:.02em; }
+.name  { margin-top:4mm !important; font-size:30pt; line-height:1.15; font-style:italic; font-weight:700; padding:0 2mm; }
+.name-line{ width:112mm; height:.5mm; margin:2mm auto 0;
+  background:linear-gradient(90deg,transparent,var(--gold-light),var(--gold),var(--gold-light),transparent); }
+.sub   { margin-top:5mm !important; font-size:15pt; font-style:italic; font-weight:600; color:var(--muted); }
+.course{ margin-top:4.5mm !important; font-family:var(--f-title); font-weight:700; font-size:18pt; letter-spacing:.14em; text-transform:uppercase; color:var(--gold-dark); }
+.text-b{ margin-top:7mm !important; font-size:15pt; font-weight:700; letter-spacing:.03em; }
+.text-i{ margin-top:1mm !important; font-size:14pt; font-style:italic; font-weight:600; color:var(--muted); }
+.univ  { margin-top:4mm !important; font-family:var(--f-title); font-weight:700; font-size:15.5pt; letter-spacing:.08em; color:var(--gold-dark); }
+.dates{
+  display:inline-block; margin-top:7mm !important; padding:1.2mm 9mm;
+  font-size:15pt; font-weight:700; letter-spacing:.04em;
+  border:.35mm solid var(--gold); border-radius:10mm;
+  outline:.25mm solid var(--gold-light); outline-offset:.9mm;
+}
+.dates sup{ font-size:.58em; line-height:0; vertical-align:super; }
+
+/* ---------- footer ---------- */
+.cert-footer{ position:absolute; z-index:1; left:30mm; right:24mm; bottom:48mm; display:flex; align-items:flex-end; justify-content:space-between; }
+.sign-block{ width:62mm; text-align:left; font-size:10pt; line-height:1.4; }
+.sign-block .sign-line{ width:54mm; height:.45mm; margin-bottom:2mm; background:linear-gradient(90deg,var(--gold-dark),var(--gold-light)); }
+.sign-block b{ display:block; font-size:12pt; letter-spacing:.02em; }
+.sign-block .role{ font-weight:700; color:var(--gold-dark); letter-spacing:.14em; text-transform:uppercase; font-size:9pt; margin:.4mm 0 .8mm; display:block; }
+.sign-block span.org{ display:block; font-weight:600; color:var(--muted); }
+
+/* QR sits lower than the signature/seal, centred on the page */
+.qr-block{ position:absolute; left:calc(50% - 3mm); bottom:-16mm; transform:translateX(-50%); width:48mm; text-align:center; font-size:8pt; line-height:1.3; font-weight:600; color:var(--muted); }
+.qr-block .qr-frame{ width:28mm; margin:0 auto 1.2mm; padding:1.6mm; background:#fff; border:.3mm solid var(--gold); outline:.2mm solid var(--gold-light); outline-offset:.7mm; }
+.qr-block img{ display:block; width:100%; height:auto; }
+.qr-block .scan{ letter-spacing:.2em; text-transform:uppercase; font-family:var(--f-title); font-size:7pt; color:var(--gold-dark); font-weight:700; }
+.qr-block .verify-link{ display:block; margin-top:.6mm; font-size:7pt; color:var(--muted); font-weight:700; word-break:normal; overflow-wrap:normal; }
+
+.seal-block img{ display:block; width:35mm; height:auto; filter:drop-shadow(0 .6mm 1mm rgba(80,0,0,.35)); }
+
+@media screen{
+  body{ background:#d9d6cf; padding:10mm 0; }
+  .cert-page{ box-shadow:0 4px 24px rgba(0,0,0,.25); }
+}
